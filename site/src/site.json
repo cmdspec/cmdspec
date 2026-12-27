@@ -1,0 +1,16 @@
+{
+  "brand": {
+    "name": "cmdspec",
+    "sub": "命令声明规范"
+  },
+  "repo": "https://github.com/cmdspec/cmdspec",
+  "origin": "https://cmdspec.org",
+  "description": "cmdspec is a specification for declaring a command line tool in YAML: command tree, options, arguments, help text and completion — with a linter that checks the declaration against the tool.",
+  "nav": [
+    { "title": "What cmdspec is", "href": "/" },
+    { "title": "The specification", "href": "/schema/v1" },
+    { "title": "Running the linter", "href": "/using-the-linter" },
+    { "title": "Examples", "href": "/examples" },
+    { "title": "The skill", "href": "/skills/cmdspec/" }
+  ]
+}

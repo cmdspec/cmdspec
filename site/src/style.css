@@ -1,0 +1,286 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef0f4;
+  --ink: #16191d;
+  --ink-soft: #5b6270;
+  --line: #e2e5ea;
+  --accent: #2f6feb;
+  --accent-soft: #e8f0fe;
+  --code-bg: #f5f6f8;
+  --side-w: 260px;
+  --max-w: 760px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  background: var(--accent-soft);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand:hover { text-decoration: none; }
+
+.brand .mark {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.brand .sub {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.topnav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.topnav a { color: var(--ink-soft); }
+.topnav a:hover { color: var(--ink); text-decoration: none; }
+
+.langswitch {
+  display: inline-flex;
+  gap: 8px;
+  padding: 2px 6px;
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.langswitch a { color: var(--ink-soft); }
+.langswitch a.current { color: var(--ink); font-weight: 600; }
+
+.navtoggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sidebar {
+  padding: 24px 0 40px;
+  position: sticky;
+  top: 57px;
+  align-self: start;
+  max-height: calc(100vh - 57px);
+  overflow: auto;
+}
+
+.sidenav a {
+  display: block;
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  color: var(--ink-soft);
+}
+.sidenav a:hover {
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.sidenav a.current {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.main {
+  padding: 32px 0 64px;
+  min-width: 0;
+}
+
+.prose {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* The sidebar can be folded away: the column stays in the grid, at zero
+   width, and the content is centred in what is left. */
+@media (min-width: 901px) {
+  body.nav-off .layout { grid-template-columns: 0 minmax(0, 1fr); }
+  body.nav-off .sidebar { padding: 0; overflow: hidden; }
+  body.nav-off .sidebar > * { display: none; }
+}
+
+.footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  background: var(--surface);
+}
+
+/* ---------- prose ---------- */
+
+.prose h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.prose h2 {
+  font-size: 1.3rem;
+  margin: 40px 0 10px;
+}
+.prose h3 {
+  font-size: 1.05rem;
+  margin: 28px 0 8px;
+}
+.prose p { margin: 12px 0; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin: 4px 0; }
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.prose pre {
+  background: var(--code-bg);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow: auto;
+  line-height: 1.5;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.86rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.94rem;
+}
+.prose th, .prose td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.prose th { background: var(--surface); font-weight: 600; }
+.prose tbody tr:nth-child(even) { background: var(--surface); }
+
+.prose blockquote {
+  margin: 16px 0;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-radius: 8px;
+  color: var(--ink-soft);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.card h3 { margin: 0 0 4px; font-size: 1rem; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .navtoggle { display: inline-block; }
+  .sidebar {
+    position: static;
+    max-height: none;
+    padding: 12px 0 0;
+  }
+  .sidebar[hidden] { display: none; }
+  .topnav { gap: 10px; }
+}
+
+/* A phone has room for the brand and nothing else. */
+@media (max-width: 640px) {
+  .topbar { gap: 10px; padding: 8px 14px; }
+  .brand .sub { display: none; }
+  .topnav { gap: 10px; }
+  .langswitch { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

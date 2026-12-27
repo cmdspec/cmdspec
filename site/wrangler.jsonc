@@ -1,0 +1,23 @@
+{
+  // The site behind cmdspec.org.
+  //
+  // A static-assets Worker: the build writes public/, the Worker serves it.
+  // The domain is a zone of this account, so the custom domain is created
+  // with the deployment.
+  //
+  // ⚠️ The account_id is pinned. cmdspec.org lives in the personal account;
+  //    deploying to the x-cmd account would fail the route silently.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cmdspec-site",
+  "compatibility_date": "2026-12-01",
+  "account_id": "d8caf3f6df38f81423fd3ed39534f753",
+  "assets": {
+    "directory": "./public",
+    // Pages are directories with an index.html; /about is a redirect to
+    // /about/. The raw mirrors (SKILL.md, examples) are plain files.
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "cmdspec.org", "custom_domain": true }
+  ]
+}
