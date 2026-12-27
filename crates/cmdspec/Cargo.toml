@@ -1,0 +1,25 @@
+[package]
+name = "cmdspec"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Lint, complete and document CLIs that declare themselves with cmdspec"
+license = "Apache-2.0"
+repository = "https://github.com/cmdspec/cmdspec"
+readme = "../../README.md"
+keywords = ["cli", "yaml", "spec", "completion", "lint"]
+categories = ["command-line-interface", "development-tools"]
+
+[lib]
+name = "cmdspec"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cmdspec"
+path = "src/main.rs"
+
+[dependencies]
+# The only runtime dependency. Chosen over the serde_yaml family because it is
+# the only one that hands back a Marker{line,col} for every node -- and a
+# linter that cannot say which line is wrong is not a linter.
+yaml-rust2 = "0.13"

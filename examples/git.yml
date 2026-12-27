@@ -1,0 +1,110 @@
+cmdspec: 1
+
+<name>:
+  en: git
+  cn: git
+
+<meta>:
+  version: 1
+  default-subcmd: help
+  trailing-option: true
+
+<synopsis>: "git [options] <command>"
+
+<desc>:
+  en: Distributed version control.
+  cn: 分布式版本控制。
+
+<tip>: "Run 'git <command> --help' for the details of one command."
+
+<tldr>:
+  - cmd: "git status"
+    en: Show the state of the working tree.
+    cn: 显示工作区状态。
+  - cmd: "git commit -m <message>"
+    en: Record what is staged, with a message.
+    cn: 提交暂存的内容，并附上说明。
+
+<subcmd:View>:
+  - status
+  - log
+
+<subcmd:Edit>:
+  - add
+  - commit
+
+<subcmd:Remote>:
+  - remote
+
+status|st:
+  <desc>:
+    en: Show the state of the working tree.
+    cn: 显示工作区状态。
+  --short|-s:
+    <desc>:
+      en: Give the output in the short format.
+      cn: 用简短格式输出。
+  --branch|-b:
+    <desc>:
+      en: Show the branch name as well.
+      cn: 同时显示分支名。
+
+log:
+  <desc>:
+    en: Show the commit history.
+    cn: 显示提交历史。
+  <1>:
+    <desc>:
+      en: How many commits to show.
+      cn: 显示多少条提交。
+    <exec>: "___cmdspec_advise__seq 1/100"
+  --oneline:
+    <desc>:
+      en: Show one line per commit.
+      cn: 每条提交只显示一行。
+
+add:
+  <desc>:
+    en: Stage a path.
+    cn: 把路径加入暂存区。
+  <1>:
+    <desc>:
+      en: The path to stage.
+      cn: 要暂存的路径。
+    <exec>: "___cmdspec_advise__file"
+
+commit:
+  <desc>:
+    en: Record what is staged.
+    cn: 记录暂存的内容。
+  <1>:
+    <desc>:
+      en: The message of the commit.
+      cn: 提交的说明。
+
+remote:
+  <desc>:
+    en: Manage the remotes of the repository.
+    cn: 管理仓库的远端。
+  sub:
+    add:
+      <desc>:
+        en: Add a remote.
+        cn: 添加一个远端。
+      <1>:
+        <desc>:
+          en: The name of the remote.
+          cn: 远端的名字。
+    rename:
+      <desc>:
+        en: Rename a remote.
+        cn: 重命名一个远端。
+
+help:
+  <desc>:
+    en: Show the help of a command.
+    cn: 显示某个命令的帮助。
+  <1>:
+    <desc>:
+      en: The command to explain.
+      cn: 要解释的命令。

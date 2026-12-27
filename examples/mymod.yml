@@ -1,0 +1,68 @@
+<name>:
+  en: mymod
+  cn: mymod
+
+<meta>:
+  version: 1
+  default-subcmd: ls
+  subcmd-help: disable
+
+<desc>:
+  en: An example module in the advise profile.
+  cn: 一个 advise 剖面的示例模块。
+
+<tldr>:
+  - cmd: "x mymod ls"
+    en: List the items.
+    cn: 列出所有条目。
+  - cmd: "x mymod add <item>"
+    en: Add an item.
+    cn: 添加一个条目。
+
+<subcmd:View>:
+  - ls
+  - cat
+
+<subcmd:Edit>:
+  - add
+  - remove
+
+<subcmd:dev>:
+  - path_
+
+ls|list:
+  <desc>:
+    en: List all the items.
+    cn: 列出所有条目。
+
+cat:
+  <desc>:
+    en: Show one item.
+    cn: 显示一个条目。
+  <1>:
+    <desc>:
+      en: The name of the item.
+      cn: 条目的名字。
+
+add|cr:
+  <desc>:
+    en: Add a new item.
+    cn: 添加一个新条目。
+  <1>:
+    <desc>:
+      en: The name of the item.
+      cn: 条目的名字。
+
+remove|rm:
+  <desc>:
+    en: Remove an item.
+    cn: 移除一个条目。
+  <1>:
+    <desc>:
+      en: The name of the item.
+      cn: 条目的名字。
+
+path_:
+  <desc>:
+    en: Print the path of the configuration.
+    cn: 打印配置文件的路径。
